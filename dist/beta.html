@@ -1,0 +1,131 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#080d19">
+
+    <title>ClickerGameTS v2.3 — Beta Program</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="beta.css">
+
+    <script>
+    (() => {
+        function applyTheme(theme) {
+            document.documentElement.dataset.theme =
+                theme === "dark" ? "dark" : "light";
+        }
+
+        try {
+            applyTheme(localStorage.getItem("app_theme") || "dark");
+        } catch {
+            applyTheme("dark");
+        }
+
+        window.addEventListener("storage", event => {
+            if (event.key === "app_theme") {
+                applyTheme(event.newValue || "dark");
+            }
+        });
+    })();
+    </script>
+</head>
+
+<body>
+<div class="app-shell">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <a class="brand" href="index.html">
+            <div class="brand-mark">⚡</div>
+            <div>
+                <b>ClickerGame<span>TS</span></b>
+                <small>clickergamets.pages.dev</small>
+            </div>
+        </a>
+
+        <div class="version-tag">
+            v2.3 · THE CIRCUIT UPDATE
+            <i>TSUNAMI ENGINE · CIRCUIT EXPANSION</i>
+        </div>
+
+        <nav class="nav" aria-label="Main navigation">
+
+            <a href="index.html#dashboard">
+                <span>🏠</span> Dashboard
+            </a>
+
+            <a href="index.html#electrical">
+                <span>⚡</span> Electrical Shop
+            </a>
+
+            <a href="index.html#analytics">
+                <span>📊</span> Analytics
+            </a>
+
+            <a href="index.html#settings">
+                <span>⚙️</span> Settings
+            </a>
+
+            <a href="index.html#changelog">
+                <span>📜</span> Changelog
+            </a>
+
+            <a href="beta.html" class="active" aria-current="page">
+                <span>🧪</span> Beta Program
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <span class="online-dot"></span>
+            CGTGames · Online
+            <p>It's not a bug — it's a feature.</p>
+        </div>
+
+    </aside>
+
+    <!-- Main content -->
+    <main class="main beta-main">
+
+        <section class="beta-card" aria-labelledby="beta-title">
+
+            <div class="beta-logo" aria-hidden="true">⚡</div>
+
+            <span class="beta-badge">
+                CIRCUIT BETA · V2.3
+            </span>
+
+            <h1 id="beta-title">
+                Welcome to ClickerGameTS Beta!
+            </h1>
+
+            <p>
+                Explore experimental ClickerGameTS features
+                before their stable release. Sign in to your
+                beta account to get started.
+            </p>
+
+            <a
+                class="beta-login-button"
+                href="https://aleemisme.pythonanywhere.com/"
+            >
+                Get Started · Login →
+            </a>
+
+            <footer class="beta-footer">
+                ClickerGameTS™ · v2.3 · The Circuit Update
+                <br>
+                It's not a bug — it's a feature.
+            </footer>
+
+        </section>
+
+    </main>
+
+</div>
+</body>
+</html>

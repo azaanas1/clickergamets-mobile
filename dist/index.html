@@ -1,0 +1,470 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080d19">
+  <meta name="description" content="ClickerGameTS v2.3 — The Circuit Update">
+  <title>ClickerGameTS v2.3 — The Circuit Update</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="#dashboard">
+      <span class="brand-mark">🐬</span>
+      <span>
+        <b>ClickerGame<span>TS</span></b>
+        <small>TSUNAMI ENGINE</small>
+      </span>
+    </a>
+
+    <div class="version-tag">v2.3 · CODENAME CIRCUIT <i>BUILD 2320</i></div>
+
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#dashboard" data-page="dashboard" class="active"><span>⌂</span> Dashboard</a>
+      <a href="#electrical" data-page="electrical"><span>⚡</span> Electrical Shop <em>NEW</em></a>
+      <a href="#sea" data-page="sea"><span>🌊</span> Sea Exploration</a>
+      <a href="#upgrades" data-page="upgrades"><span>↗</span> Upgrades</a>
+      <a href="#milestones" data-page="milestones"><span>🏆</span> Milestones</a>
+      <a href="#analytics" data-page="analytics"><span>▥</span> Analytics</a>
+      <a href="#settings" data-page="settings"><span>⚙</span> Settings</a>
+      <a href="#changelog" data-page="changelog"><span>▤</span> Changelog</a>
+      <a href="beta.html"><span>🧪</span> Beta Program <em>PORTAL</em></a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="online-dot"></div>
+      <span>Local game session</span>
+      <p>It's not a bug — it's a feature.</p>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">CGTGAMES · GAMES · TOOLS · EXPERIMENTS</p>
+        <h1 id="page-title">Dashboard</h1>
+        <p id="page-subtitle" class="muted">Build your clicks. Power the circuit. Explore the deep.</p>
+      </div>
+      <div class="top-actions">
+        <span id="save-status" class="save-status">● All progress saved</span>
+        <button class="icon-btn" id="theme-toggle" aria-label="Toggle theme">◐</button>
+      </div>
+    </header>
+
+    <!-- DASHBOARD -->
+    <section class="page active" id="page-dashboard">
+      <div class="hero">
+        <div>
+          <span class="pill cyan">⚡ THE CIRCUIT UPDATE</span>
+          <h2>Welcome back, <span id="welcome-name">Clicker</span>.</h2>
+          <p>Your clicks power a growing electrical network. Upgrade, explore, and keep the current flowing.</p>
+        </div>
+        <div class="hero-art">⚡<span>〰</span></div>
+      </div>
+
+      <div class="balance-grid">
+        <article class="balance-card">
+          <div class="balance-icon">🖱️</div>
+          <small>CLICK BALANCE</small>
+          <strong id="click-balance">0</strong>
+          <span>Available clicks</span>
+        </article>
+        <article class="balance-card electric">
+          <div class="balance-icon">⚡</div>
+          <small>ELECTRICAL POWER</small>
+          <strong id="power-balance">0 <i>W</i></strong>
+          <span id="power-rate">1 W per click</span>
+        </article>
+        <article class="balance-card">
+          <div class="balance-icon">✨</div>
+          <small>CLICK POWER</small>
+          <strong id="click-power">1</strong>
+          <span>Clicks per manual tap</span>
+        </article>
+        <article class="balance-card">
+          <div class="balance-icon">🤖</div>
+          <small>AUTO PRODUCTION</small>
+          <strong id="auto-rate">0/s</strong>
+          <span>Passive clicks per second</span>
+        </article>
+      </div>
+
+      <div class="dashboard-grid">
+        <section class="panel click-panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">CLICK ENGINE</p>
+              <h2>Make some clicks</h2>
+            </div>
+            <span class="live-chip">● LIVE</span>
+          </div>
+          <div class="combo-box">
+            <div>
+              <b id="combo-label">Combo ×1.0</b>
+              <small id="combo-hint">Keep clicking to build your combo</small>
+            </div>
+            <b id="combo-timer">0%</b>
+          </div>
+          <div class="progress"><span id="combo-bar"></span></div>
+          <button class="click-core" id="click-button">
+            <span class="click-ring">🐬</span>
+            <b>CLICK!</b>
+            <small>Tap to generate clicks + electrical power</small>
+          </button>
+          <div class="click-foot">
+            <span>Critical chance <b>15%</b></span>
+            <span>Critical multiplier <b>×5</b></span>
+          </div>
+          <div id="toast" class="toast" role="status"></div>
+        </section>
+
+        <section class="panel quick-panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">QUICK UPGRADES</p>
+              <h2>Improve your engine</h2>
+            </div>
+            <a href="#upgrades" class="text-link">All upgrades →</a>
+          </div>
+          <div id="quick-upgrades" class="upgrade-list"></div>
+          <div class="prestige-box">
+            <div>
+              <small>QUANTUM PRESTIGE</small>
+              <b id="prestige-summary">×1.00 multiplier</b>
+              <p id="prestige-description">Reach 5,000 clicks to ascend.</p>
+            </div>
+            <button id="prestige-button" class="button secondary">Prestige</button>
+          </div>
+        </section>
+      </div>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">PROGRESSION</p>
+            <h2>Recent milestones</h2>
+          </div>
+          <a href="#milestones" class="text-link">View all →</a>
+        </div>
+        <div id="dashboard-milestones" class="milestone-row"></div>
+      </section>
+    </section>
+
+    <!-- ELECTRICAL SHOP -->
+    <section class="page" id="page-electrical">
+      <div class="page-hero electric-hero">
+        <div>
+          <span class="pill cyan">NEW SYSTEM · CIRCUIT ECONOMY</span>
+          <h2>Electrical Shop</h2>
+          <p>Convert clicks into electrical power, then build a faster, stronger upgrade system.</p>
+        </div>
+        <div class="big-bolt">ϟ</div>
+      </div>
+
+      <div class="shop-wallet">
+        <span>⚡ Your Electrical Power</span>
+        <strong id="shop-power">0 W</strong>
+        <small>Earn Wattages by clicking in the Click Engine.</small>
+      </div>
+
+      <div class="shop-grid">
+        <article class="shop-item">
+          <div class="item-art charger-art">🔌</div>
+          <div class="item-meta">
+            <span class="item-type">UPGRADE MODULE</span>
+            <h3>Power Charger</h3>
+            <p>Improves the effectiveness of your click upgrades. Each charger level doubles click-upgrade strength and speeds up auto-click upgrades.</p>
+            <div class="item-stats">
+              <span>Charger level <b id="charger-level">0</b></span>
+              <span>Effect <b id="charger-effect">×1.0</b></span>
+            </div>
+          </div>
+          <div class="item-buy">
+            <strong>200 W</strong>
+            <button class="button primary" id="buy-charger">Buy Charger</button>
+          </div>
+        </article>
+
+        <article class="shop-item">
+          <div class="item-art battery-art">🔋</div>
+          <div class="item-meta">
+            <span class="item-type">CHARGING BOOST</span>
+            <h3>Power Battery</h3>
+            <p>Improves charging speed for your Power Charger. Each battery level increases how quickly electrical power builds up from clicks.</p>
+            <div class="item-stats">
+              <span>Battery level <b id="battery-level">0</b></span>
+              <span>Charging <b id="charging-rate">1 W/click</b></span>
+            </div>
+          </div>
+          <div class="item-buy">
+            <strong>400 W</strong>
+            <button class="button primary" id="buy-battery">Buy Battery</button>
+          </div>
+        </article>
+      </div>
+
+      <div class="panel info-panel">
+        <span class="info-icon">ⓘ</span>
+        <div>
+          <b>How the circuit works</b>
+          <p>Manual clicks generate clicks and Wattages. Chargers strengthen your click and auto-click upgrades. Batteries make the electrical charging process faster.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEA EXPLORATION -->
+    <section class="page" id="page-sea">
+      <div class="page-hero sea-hero">
+        <div>
+          <span class="pill blue">V2.2 SYSTEM · PRESERVED</span>
+          <h2>Sea Exploration</h2>
+          <p>Build pressure, deploy your submarine, and discover what lies beneath the surface.</p>
+        </div>
+        <div class="sea-art">🌊</div>
+      </div>
+
+      <div class="balance-grid three">
+        <article class="balance-card">
+          <small>OCEAN PRESSURE</small>
+          <strong id="sea-pressure">0%</strong>
+          <span>Build pressure with clicks</span>
+        </article>
+        <article class="balance-card">
+          <small>DISCOVERIES</small>
+          <strong id="sea-discoveries">0</strong>
+          <span>Unique discoveries found</span>
+        </article>
+        <article class="balance-card">
+          <small>SONAR LEVEL</small>
+          <strong id="sonar-level">0</strong>
+          <span>Detection range upgrades</span>
+        </article>
+      </div>
+
+      <div class="dashboard-grid">
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">DEEP-SEA OPERATIONS</p>
+              <h2>Submarine control</h2>
+            </div>
+            <span class="live-chip">READY</span>
+          </div>
+          <div class="submarine">🚤<span>〰〰〰</span></div>
+          <p class="muted">Your submarine can dive when ocean pressure reaches 100%. Discoveries award clicks and electrical power.</p>
+          <div class="progress sea-progress"><span id="sea-pressure-bar"></span></div>
+          <button id="dive-button" class="button primary wide">Deploy submarine · Dive</button>
+          <div id="dive-result" class="dive-result">No dive completed yet.</div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">EXPLORATION EQUIPMENT</p>
+              <h2>Sonar & submarine</h2>
+            </div>
+          </div>
+          <div class="equipment-row">
+            <div class="equip-icon">📡</div>
+            <div>
+              <b>Sonar upgrade</b>
+              <p>Improve discovery rewards and sonar detection.</p>
+              <small>Level <b id="sonar-owned">0</b> · Cost <b id="sonar-cost">250</b> clicks</small>
+            </div>
+            <button id="buy-sonar" class="button secondary">Upgrade</button>
+          </div>
+          <div class="equipment-row">
+            <div class="equip-icon">🚤</div>
+            <div>
+              <b>Submarine upgrade</b>
+              <p>Increase rewards from every successful dive.</p>
+              <small>Level <b id="sub-owned">0</b> · Cost <b id="sub-cost">500</b> clicks</small>
+            </div>
+            <button id="buy-sub" class="button secondary">Upgrade</button>
+          </div>
+        </section>
+      </div>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">OCEAN LOGBOOK</p>
+            <h2>Discoveries</h2>
+          </div>
+          <span id="discovery-count" class="pill">0 / 8</span>
+        </div>
+        <div id="discovery-list" class="discovery-grid"></div>
+      </section>
+    </section>
+
+    <!-- UPGRADES -->
+    <section class="page" id="page-upgrades">
+      <div class="page-hero">
+        <div>
+          <span class="pill cyan">ENGINE DEVELOPMENT</span>
+          <h2>Upgrade Workshop</h2>
+          <p>Spend clicks to improve your production. Electrical chargers amplify these upgrades.</p>
+        </div>
+        <div class="hero-symbol">↗</div>
+      </div>
+      <div class="upgrade-shop-grid" id="all-upgrades"></div>
+    </section>
+
+    <!-- MILESTONES -->
+    <section class="page" id="page-milestones">
+      <div class="page-hero">
+        <div>
+          <span class="pill cyan">ACHIEVEMENTS</span>
+          <h2>Milestones</h2>
+          <p>Track your progress through the Circuit era.</p>
+        </div>
+        <div class="hero-symbol">🏆</div>
+      </div>
+      <div id="all-milestones" class="milestone-list"></div>
+    </section>
+
+    <!-- ANALYTICS -->
+    <section class="page" id="page-analytics">
+      <div class="page-hero">
+        <div>
+          <span class="pill cyan">YOUR STATISTICS</span>
+          <h2>Analytics</h2>
+          <p>A live overview of your clicker, electrical and exploration progress.</p>
+        </div>
+        <div class="hero-symbol">▥</div>
+      </div>
+
+      <div class="stats-grid">
+        <article class="stat-card"><small>LIFETIME CLICKS</small><strong id="stat-total">0</strong></article>
+        <article class="stat-card"><small>MANUAL CLICKS</small><strong id="stat-manual">0</strong></article>
+        <article class="stat-card"><small>CRITICAL HITS</small><strong id="stat-crits">0</strong></article>
+        <article class="stat-card"><small>BEST COMBO</small><strong id="stat-combo">0</strong></article>
+        <article class="stat-card"><small>TOTAL WATTAGES EARNED</small><strong id="stat-watts">0 W</strong></article>
+        <article class="stat-card"><small>TOTAL UPGRADES</small><strong id="stat-upgrades">0</strong></article>
+        <article class="stat-card"><small>PRESTIGES</small><strong id="stat-prestige">0</strong></article>
+        <article class="stat-card"><small>SEA DISCOVERIES</small><strong id="stat-discoveries">0</strong></article>
+      </div>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">PRODUCTION</p>
+            <h2>Engine status</h2>
+          </div>
+        </div>
+        <div class="analytics-lines">
+          <p>Clicks per second <b id="stat-cps">0</b></p>
+          <p>Electrical power per click <b id="stat-wpc">1 W</b></p>
+          <p>Charger multiplier <b id="stat-charger">×1</b></p>
+          <p>Global prestige multiplier <b id="stat-mult">×1</b></p>
+        </div>
+      </section>
+    </section>
+
+    <!-- SETTINGS -->
+    <section class="page" id="page-settings">
+      <div class="page-hero">
+        <div>
+          <span class="pill cyan">PREFERENCES</span>
+          <h2>Settings</h2>
+          <p>Personalize your game and manage your local save.</p>
+        </div>
+        <div class="hero-symbol">⚙</div>
+      </div>
+
+      <section class="panel settings-panel">
+        <label class="setting-row">
+          <span>
+            <b>Player name</b>
+            <small>Shown in your dashboard greeting.</small>
+          </span>
+          <input id="username" maxlength="24" value="Clicker" placeholder="Clicker">
+        </label>
+
+        <div class="setting-row">
+          <span>
+            <b>Appearance</b>
+            <small>Switch between dark and light mode.</small>
+          </span>
+          <button id="settings-theme" class="button secondary">Switch theme</button>
+        </div>
+
+        <div class="setting-row">
+          <span>
+            <b>Save status</b>
+            <small>Progress is stored locally in this browser.</small>
+          </span>
+          <span id="settings-save" class="pill">Local save enabled</span>
+        </div>
+
+        <div class="setting-row">
+          <span>
+            <b>Export save</b>
+            <small>Download a JSON backup of your progress.</small>
+          </span>
+          <button id="export-save" class="button secondary">Export JSON</button>
+        </div>
+
+        <div class="setting-row">
+          <span>
+            <b>Import save</b>
+            <small>Restore a previous ClickerGameTS backup.</small>
+          </span>
+          <input id="import-file" type="file" accept="application/json,.json">
+        </div>
+
+        <div class="setting-row danger-row">
+          <span>
+            <b>Reset game</b>
+            <small>Delete this game's local save only.</small>
+          </span>
+          <button id="reset-game" class="button danger">Reset progress</button>
+        </div>
+      </section>
+    </section>
+
+    <!-- V2.3 CHANGELOG -->
+    <section class="page" id="page-changelog">
+      <div class="page-hero">
+        <div>
+          <span class="pill cyan">RELEASE NOTES · BUILD 2320</span>
+          <h2>ClickerGameTS v2.3</h2>
+          <p>Codename Circuit — The Circuit Update.</p>
+        </div>
+        <div class="hero-symbol">⚡</div>
+      </div>
+
+      <div class="panel changelog-panel">
+        <div class="release-heading">
+          <span class="pill green">CURRENT VERSION</span>
+          <span class="muted">December 2026 · Build 2320</span>
+        </div>
+
+        <h3>⚡ The Circuit Update</h3>
+
+        <ul>
+          <li>Introduces Electrical Power (Wattages) as a second currency earned through clicks.</li>
+          <li>Adds the Electrical Shop with a Power Charger (200 W) and Power Battery (400 W).</li>
+          <li>Chargers strengthen click upgrades and improve auto-click upgrade speed.</li>
+          <li>Batteries increase the rate at which electrical power charges from clicks.</li>
+          <li>Preserves Sea Exploration, Sonar, Submarine and discovery progression from v2.2.</li>
+          <li>Includes the classic clicker engine, combos, critical hits, Quantum Chips, Prestige and milestones.</li>
+          <li>Includes bug fixes, save handling improvements and runtime optimizations.</li>
+        </ul>
+
+        <p class="muted">Farm features are not part of this release.</p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      CGTGames™ — Games • Tools • Experiments • Archives • Easter Eggs
+      <span>ClickerGameTS v2.3 · Circuit</span>
+    </footer>
+  </main>
+</div>
+</body>
+</html>
