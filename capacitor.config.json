@@ -1,8 +1,9 @@
 
 {
-  "appId": "com.cgtgames.clickergamets",
-  "appName": "ClickerGameTS",
+  "appId": "com.cgtgames.clickergamets.mobile",
+  "appName": "ClickerGameTS Mobile",
   "webDir": "dist",
+  "bundledWebRuntime": false,
   "ios": {
     "contentInset": "automatic"
   }
