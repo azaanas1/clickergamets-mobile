@@ -17,7 +17,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 24
+          node-version: 22
 
       - name: Install dependencies
         run: npm ci
@@ -39,12 +39,25 @@ jobs:
 
       - name: Package IPA
         run: |
+          set -e
+
+          APP_PATH="build/ios/Build/Products/Release-iphoneos/App.app"
+
+          if [ ! -d "$APP_PATH" ]; then
+            echo "ERROR: App.app was not found!"
+            find build -name "*.app" -type d
+            exit 1
+          fi
+
           mkdir -p build/ipa/Payload
-          cp -R build/ios/Build/Products/Release-iphoneos/App.app \
-            build/ipa/Payload/
+          cp -R "$APP_PATH" build/ipa/Payload/
+
           cd build/ipa
           ditto -c -k --sequesterRsrc --keepParent \
-            Payload ../../ClickerGameTS.ipa
+            Payload ../ClickerGameTS.ipa
+
+          cd ../..
+          ls -lh build/ClickerGameTS.ipa
 
       - name: Upload IPA
         uses: actions/upload-artifact@v4
